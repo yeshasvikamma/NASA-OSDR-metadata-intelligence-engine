@@ -1,0 +1,26 @@
+march 31: last thing to do is remove pooled samples! 
+
+add something that's like payload_id+source_name
+
+make the code check: when you pull the data, add a date, and then when you re-pull the data later in the future, it should check against the current output and add a new copy with the data that was missing last time 
+
+* consider ease for the consumer:
+* write code that will consume the data. (a guide on how to do it)... like a unit test
+
+# What assay types are in this file?
+python -m cli.query_assays --file outputs/test_rr1_new/assay_parameters_long.csv --list-types
+
+# What parameters exist for RNA-seq?
+python -m cli.query_assays --file outputs/test_rr1_new/assay_parameters_long.csv \
+    --assay rna_sequencing --list-params
+
+# Show spike-in mix for all RNA-seq samples
+python -m cli.query_assays --file outputs/test_rr1_new/assay_parameters_long.csv \
+    --assay rna_sequencing --param "Spike-in Mix Number"
+
+# Same but pivoted wide (one column per parameter, one row per sample)
+python -m cli.query_assays --file outputs/test_rr1_new/assay_parameters_long.csv \
+    --assay rna_sequencing --wide -o outputs/rr1/rnaseq_wide.csv
+
+# Step-by-step interactive prompts — no flags needed
+python -m cli.query_assays --file outputs/test_rr1_new/assay_parameters_long.csv --interactive
